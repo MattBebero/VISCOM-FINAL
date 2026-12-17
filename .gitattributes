@@ -1,0 +1,2 @@
+# Normalise line endings to LF (matches .prettierrc and Vercel's Linux build)
+* text=auto eol=lf

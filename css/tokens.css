@@ -1,0 +1,43 @@
+/*
+ * Design tokens
+ * -------------
+ * Every value below is a placeholder. Fill them in once the visual design is supplied.
+ * `initial` keeps the file valid CSS and means var(--token, fallback) uses its fallback
+ * until a real value is set.
+ */
+
+:root {
+  /* Colours */
+  --color-primary: initial; /* TBD */
+  --color-secondary: initial; /* TBD */
+  --color-accent: initial; /* TBD */
+  --color-bg: initial; /* TBD */
+  --color-text: initial; /* TBD */
+
+  /* Typography: font families */
+  --font-heading: initial; /* TBD */
+  --font-body: initial; /* TBD */
+
+  /* Typography: font sizes */
+  --fs-sm: initial; /* TBD */
+  --fs-base: initial; /* TBD */
+  --fs-lg: initial; /* TBD */
+  --fs-xl: initial; /* TBD */
+  --fs-2xl: initial; /* TBD */
+
+  /* Spacing scale */
+  --space-1: initial; /* TBD */
+  --space-2: initial; /* TBD */
+  --space-3: initial; /* TBD */
+  --space-4: initial; /* TBD */
+  --space-5: initial; /* TBD */
+  --space-6: initial; /* TBD */
+
+  /* Radius */
+  --radius-sm: initial; /* TBD */
+  --radius-md: initial; /* TBD */
+  --radius-lg: initial; /* TBD */
+
+  /* Layout */
+  --max-content-width: initial; /* TBD */
+}

@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Vercel CLI local state
+.vercel/
+
+# Environment / secrets (keep the committed template)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+
+# Claude Code: personal local settings only (.claude/launch.json IS committed)
+.claude/settings.local.json
+
+# The SDG 6 reference PDF is kept local only because this repo is public.
+Assets/*.pdf
