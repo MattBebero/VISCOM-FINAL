@@ -157,6 +157,17 @@ h1 { font-size: var(--fs-4); }
 h2 { font-size: var(--fs-3); }
 h3 { font-size: var(--fs-2); font-weight: 800; }
 
+/* Headings and subheadings set in capitals (the HTML keeps normal case for screen readers) */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.hero__sub {
+  text-transform: uppercase;
+}
+
 p {
   max-width: var(--measure);
 }

@@ -40,6 +40,7 @@ the poster section. No gradients anywhere. No shadows. No glass/blur.
 - Google Fonts link (in both pages' `<head>`, with preconnect):
   `https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Figtree:wght@400;500;700&display=swap`
 - Scale (fluid, `clamp`): `--fs-0` 0.875rem, `--fs-1` 1rem, `--fs-2` 1.25rem, `--fs-3` clamp(1.5rem,2.2vw,2rem), `--fs-4` clamp(2rem,4vw,3.25rem), `--fs-5` clamp(3rem,8vw,7rem) (hero display only).
+- Headings (h1–h6) and the hero subheading are set in capitals with CSS `text-transform: uppercase`; the HTML text stays in normal case.
 - Weight contrast: display 800–900 vs body 400. Labels 700 body font, sentence case, no letter-spaced uppercase eyebrows, no monospace.
 
 ### Grid & spacing
