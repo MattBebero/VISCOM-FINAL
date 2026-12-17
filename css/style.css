@@ -1,11 +1,33 @@
 /*
- * Base styles
- * -----------
- * Minimal reset only. Design-specific styles (colours, fonts, layout) are added once the
- * design is supplied, using the tokens in tokens.css.
+ * Clean Water: shared styles (foundation)
+ * ---------------------------------------
+ * Depends on css/tokens.css. Page CSS (home.css / about.css) loads after this file.
+ *
+ * GRID CONTRACT FOR PAGE AGENTS (read this)
+ * -----------------------------------------
+ * 1. Any 12-column layout = an element with class `grid` (usually together with `wrap`):
+ *      <div class="wrap grid"> ... </div>
+ *    `.grid` is ALWAYS 12 columns. Pages place children with plain `grid-column` in
+ *    their own CSS, preferably inside `@media (min-width: 760px) { ... }`.
+ * 2. Below 760px the foundation forces EVERY direct child of `.grid` to
+ *    `grid-column: 1 / -1` and `grid-row: auto` (with !important), so the layout always
+ *    collapses to one column no matter where the page set grid-column. Pages need no
+ *    mobile reset of their own. Mobile row-gap is var(--s-4) unless the page overrides it.
+ * 3. Example (home.css):
+ *      @media (min-width: 760px) {
+ *        .who__body  { grid-column: 2 / 9; }
+ *        .who__list  { grid-column: 9 / 13; }
+ *      }
+ *    A tablet variant (e.g. 2 poster columns from 760 to 1100px) is just another
+ *    min-width/max-width block in page CSS using grid-column spans.
+ * 4. Nested layouts: a child can itself be `.grid` (it gets its own 12 columns).
+ *    For a nested grid that should span the parent, use `grid-column: 1 / -1` on it.
+ * There are no column utility classes; grid-column lives in page CSS.
  */
 
-/* Reset */
+/* =========================================================================
+   1. Reset (kept from project setup)
+   ========================================================================= */
 *,
 *::before,
 *::after {
@@ -89,4 +111,629 @@ h6 {
   overflow: visible;
   clip: auto;
   white-space: normal;
+}
+
+/* Skip link colours (added; layout above unchanged) */
+.skip-link:focus,
+.skip-link:focus-visible {
+  padding: var(--s-1) var(--s-2);
+  background: var(--navy);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+/* =========================================================================
+   2. Base
+   ========================================================================= */
+html {
+  background: var(--paper);
+}
+
+body {
+  background: var(--paper);
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: var(--fs-1);
+  font-weight: 400;
+  line-height: var(--lh-body);
+}
+
+/* Display type. Archivo fallback is variable: condense it to match Gill Sans Condensed.
+   Local Gill Sans faces ignore the wdth axis setting. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 70%;
+  font-variation-settings: "wdth" 70;
+  letter-spacing: var(--track-display);
+  line-height: var(--lh-display);
+  color: inherit;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--fs-4); }
+h2 { font-size: var(--fs-3); }
+h3 { font-size: var(--fs-2); font-weight: 800; }
+
+p {
+  max-width: var(--measure);
+}
+
+/* Text links */
+a {
+  color: var(--navy);
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
+}
+
+a:hover {
+  text-decoration-color: var(--sun);
+}
+
+/* Focus ring on everything focusable */
+:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: var(--focus-offset);
+}
+
+/* Sun ring only on dark surfaces, where it has contrast */
+.ink-band :focus-visible,
+.site-footer :focus-visible,
+.lightbox :focus-visible {
+  outline-color: var(--sun);
+}
+
+/* Small label: body font, bold, steel, sentence case, normal tracking. */
+.label {
+  font-family: var(--font-body);
+  font-size: var(--fs-0);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--navy);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================================
+   3. Layout: .wrap and .grid (see GRID CONTRACT at top)
+   ========================================================================= */
+.wrap {
+  max-width: var(--wrap-max);
+  margin-inline: auto;
+  padding-inline: var(--wrap-pad);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+@media (max-width: 759.98px) {
+  .grid {
+    row-gap: var(--s-4);
+  }
+
+  .grid > * {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+  }
+}
+
+/* Section heading: display face, 2px structure rule above, left-aligned */
+.section-title {
+  font-size: var(--fs-4);
+  padding-block-start: var(--s-2);
+  border-block-start: var(--rule-w) solid var(--rule-color, var(--navy));
+  text-align: start;
+}
+
+/* =========================================================================
+   4. Header
+   ========================================================================= */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  padding-block: var(--s-2);
+  border-block-end: var(--rule);
+  background: var(--paper);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--navy);
+}
+
+.brand img {
+  width: auto;
+  height: 40px;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 70%;
+  font-variation-settings: "wdth" 70;
+  font-size: var(--fs-2);
+  letter-spacing: var(--track-display);
+  line-height: 1;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+}
+
+.site-nav a {
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.site-nav a:hover {
+  color: var(--navy);
+  text-decoration-color: var(--navy);
+}
+
+.site-nav a[aria-current="page"] {
+  text-decoration-color: var(--sun);
+  text-decoration-thickness: 3px;
+}
+
+/* =========================================================================
+   5. Footer
+   ========================================================================= */
+.site-footer {
+  background: var(--navy);
+  color: var(--paper);
+  padding-block: var(--s-5);
+}
+
+.site-footer a:not(.btn) {
+  color: var(--paper);
+}
+
+.site-footer a:not(.btn):hover {
+  color: var(--sky);
+}
+
+/* logo-bw.png is assumed to be black artwork on a transparent background, so it is
+   inverted to read as paper on navy. If the assets agent ships a white/paper version
+   (or the PNG has an opaque white background), remove this filter. */
+.site-footer__logo {
+  align-self: start;
+  width: 160px;
+  height: auto;
+  filter: invert(1);
+}
+
+.site-footer__text {
+  font-size: var(--fs-0);
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-1);
+  font-weight: 700;
+}
+
+@media (min-width: 760px) {
+  .site-footer__logo { grid-column: 1 / 4; }
+  .site-footer__text { grid-column: 4 / 10; }
+  .site-footer__nav  { grid-column: 10 / 13; }
+}
+
+/* =========================================================================
+   6. Buttons (colour transition only; no lift)
+   ========================================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  padding: 0.75em 1.25em;
+  border: var(--rule-w) solid var(--navy);
+  border-radius: 0;
+  background: var(--navy);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: var(--fs-1);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.btn:hover {
+  background: var(--sun);
+  color: var(--navy);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--navy);
+}
+
+/* =========================================================================
+   7. Ink band (dark section utility; #posters no longer uses it)
+   ========================================================================= */
+.ink-band {
+  --rule-color: var(--poster-blue);
+  background: var(--ink);
+  color: var(--paper);
+  padding-block: var(--s-6);
+}
+
+.ink-band a:not(.btn) {
+  color: var(--paper);
+}
+
+.ink-band a:not(.btn):hover {
+  color: var(--sky);
+}
+
+.ink-band .label {
+  color: var(--poster-blue);
+}
+
+/* =========================================================================
+   8. Geometric shapes (decorative, aria-hidden)
+   Size: --shape-size (default 96px from tokens). Colour: --shape-color, else the
+   modifier default below. Only circles/semicircles/arcs are round.
+   ========================================================================= */
+.shape {
+  display: block;
+  flex-shrink: 0;
+  inline-size: var(--shape-size);
+  block-size: var(--shape-size);
+  border-radius: 0;
+  pointer-events: none;
+}
+
+.shape--rect {
+  inline-size: calc(var(--shape-size) * 0.5);
+  block-size: calc(var(--shape-size) * 1.25);
+  background: var(--shape-color, var(--sun));
+}
+
+.shape--half {
+  block-size: calc(var(--shape-size) * 0.5);
+  border-radius: calc(var(--shape-size) * 0.5) calc(var(--shape-size) * 0.5) 0 0;
+  background: var(--shape-color, var(--navy));
+}
+
+.shape--hex {
+  block-size: calc(var(--shape-size) * 0.866);
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  background: var(--shape-color, var(--sand));
+}
+
+.shape--para {
+  inline-size: calc(var(--shape-size) * 1.5);
+  block-size: calc(var(--shape-size) * 0.75);
+  clip-path: polygon(25% 0, 100% 0, 75% 100%, 0 100%);
+  background: var(--shape-color, var(--navy));
+}
+
+.shape--tri {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: var(--shape-color, var(--sky));
+}
+
+/* Quarter ring: two borders + one rounded corner */
+.shape--arc {
+  background: transparent;
+  border-style: solid;
+  border-color: var(--shape-color, var(--steel));
+  border-width: calc(var(--shape-size) * 0.28) calc(var(--shape-size) * 0.28) 0 0;
+  border-top-right-radius: 100%;
+}
+
+.shape--diamond {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: var(--shape-color, var(--sun));
+}
+
+.shape--circle {
+  border-radius: 50%;
+  background: var(--shape-color, var(--sky));
+}
+
+/* =========================================================================
+   9. Gallery (exhibition wall; see "Addendum: gallery redesign" in the spec)
+   Markup:
+     <div class="frame"><div class="frame__mat"> img or button </div></div>
+     <dl class="wall-label"><dt class="wall-label__title">…</dt><dd>…</dd></dl>
+     <h2 class="wall-text">…</h2><p>…</p>
+     <div class="wall__floor"></div>   (end of the posters wall)
+   Frames are reserved for artworks (posters, logo exhibits).
+   ========================================================================= */
+
+/* Black frame around a white mat. No shadow, no radius. */
+.frame {
+  display: block;
+  border: var(--frame-w) solid var(--ink);
+  border-radius: 0;
+  background: var(--mat);
+}
+
+.frame__mat {
+  padding: var(--mat-pad);
+}
+
+/* Small works (e.g. secondary logo marks): half the mat */
+.frame__mat--tight {
+  padding: calc(var(--mat-pad) * 0.5);
+}
+
+/* contain: a page may cap the height (about page logos, max-height 240px)
+   without distorting the artwork. Posters override this below. */
+.frame img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+}
+
+/* Museum wall label: small, left-aligned, 2px navy rule on top */
+.wall-label {
+  max-inline-size: 22ch;
+  padding-block-start: var(--s-1);
+  border-block-start: var(--rule-w) solid var(--navy);
+  font-family: var(--font-body);
+  font-size: var(--fs-0);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--navy);
+}
+
+.wall-label__title {
+  font-size: var(--fs-1);
+  font-weight: 700;
+}
+
+.wall-label dd {
+  margin: 0;
+}
+
+/* Wall text: large vinyl lettering that introduces a wall */
+.wall-text {
+  max-inline-size: 18ch;
+  font-family: var(--font-display);
+  font-size: var(--fs-4);
+  font-weight: 900;
+  font-stretch: 70%;
+  font-variation-settings: "wdth" 70;
+  letter-spacing: var(--track-display);
+  line-height: var(--lh-display);
+  color: var(--navy);
+  text-align: start;
+}
+
+.wall-text + p {
+  max-inline-size: 46ch;
+  margin-block-start: var(--s-3);
+}
+
+/* Floor / skirting: full-bleed 2px navy line, --s-5 of wall above it.
+   Breaks out of .wrap with the 100vw trick; the html rule below clips the
+   few pixels of scrollbar width so it never causes horizontal scroll.
+   Also works when placed outside .wrap as a full-width element. */
+.wall__floor {
+  display: block;
+  inline-size: 100%;
+  block-size: 0;
+  margin-block-start: var(--s-5);
+  margin-inline: 0;
+  border: 0;
+  border-block-start: var(--rule-w) solid var(--navy);
+}
+
+html:has(.wall__floor) {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* =========================================================================
+   10. Posters (framed prints on the wall, light surface)
+   figure.poster[data-index] > .frame > .frame__mat > button.poster__open > img
+   plus figcaption > dl.wall-label
+   ========================================================================= */
+.poster {
+  margin: 0;
+}
+
+/* The button sits inside the mat and wraps the image only. */
+.poster__open {
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  cursor: zoom-in;
+  outline: 3px solid transparent;
+  outline-offset: 4px;
+  transition: outline-color var(--dur) var(--ease);
+}
+
+.poster__open img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1190 / 1682;
+  object-fit: cover;
+}
+
+/* Hover and keyboard focus: 3px navy outline inside the mat, no transform */
+.poster__open:hover {
+  outline-color: var(--navy);
+}
+
+.poster__open:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 4px;
+}
+
+/* Legacy caption class, superseded by .wall-label. Kept harmless. */
+.poster__cap {
+  color: inherit;
+}
+
+/* =========================================================================
+   11. Lightbox (native <dialog class="lightbox">)
+   Full viewport dialog; transparent dialog area so a click outside the image
+   targets the dialog itself (JS closes on that).
+   ========================================================================= */
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  inline-size: 100vw;
+  block-size: 100vh;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: var(--s-3);
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--dur-fade) var(--ease);
+}
+
+.lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.92);
+}
+
+.lightbox[open] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "prev img next";
+  align-items: center;
+  gap: var(--s-2);
+  opacity: 1;
+}
+
+@starting-style {
+  .lightbox[open] {
+    opacity: 0;
+  }
+}
+
+.lightbox__img {
+  grid-area: img;
+  justify-self: center;
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: auto;
+  max-block-size: 88vh;
+  aspect-ratio: 1190 / 1682;
+  object-fit: contain;
+}
+
+/* Controls: square, 0 radius, paper on black */
+.lightbox__prev,
+.lightbox__next,
+.lightbox__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 48px;
+  min-block-size: 48px;
+  padding: 0 var(--s-2);
+  border: var(--rule-w) solid var(--paper);
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.lightbox__prev:hover,
+.lightbox__next:hover,
+.lightbox__close:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.lightbox__prev { grid-area: prev; }
+.lightbox__next { grid-area: next; }
+
+.lightbox__close {
+  position: absolute;
+  inset-block-start: var(--s-2);
+  inset-inline-end: var(--s-3);
+}
+
+.lightbox__count {
+  position: absolute;
+  inset-block-end: var(--s-2);
+  inset-inline-start: var(--s-3);
+  font-size: var(--fs-0);
+  font-weight: 700;
+  color: var(--paper);
+}
+
+@media (max-width: 759.98px) {
+  .lightbox[open] {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "img img"
+      "prev next";
+    padding-block: calc(48px + var(--s-3)) calc(var(--s-4) + var(--s-2));
+  }
+
+  .lightbox__img {
+    max-block-size: 100%;
+  }
+
+  .lightbox__next {
+    justify-self: end;
+  }
+
+  .lightbox__prev {
+    justify-self: start;
+  }
 }

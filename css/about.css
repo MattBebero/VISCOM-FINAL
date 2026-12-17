@@ -1,0 +1,422 @@
+/*
+ * about.css: layout for about.html only.
+ * Mobile first: every grid child spans the full row; column placements live
+ * inside @media (min-width: 760px).
+ */
+
+/* ---------- Base for this page ---------- */
+
+.page-about main img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Single column by default: every child of a .grid on this page spans the row */
+.page-about main .grid > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.page-about main section {
+  padding-block: var(--s-5);
+}
+
+.page-about main p {
+  max-width: 62ch;
+}
+
+/* Sub-headings inside a section */
+.about-sub {
+  font-family: var(--font-display);
+  font-size: var(--fs-3);
+  font-weight: 800;
+  font-stretch: 70%;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  color: var(--navy);
+  margin: 0 0 var(--s-3);
+}
+
+.page-about main h4 {
+  font-family: var(--font-body);
+  font-size: var(--fs-2);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--navy);
+  margin: 0 0 var(--s-1);
+}
+
+/* Blocks inside the identity / rationale sections */
+.about-elements,
+.about-message,
+.about-versions,
+.about-art,
+.about-palette,
+.about-fonts,
+.about-shapes {
+  margin-top: var(--s-5);
+}
+
+/* ---------- Intro ---------- */
+
+.about-intro {
+  padding-top: var(--s-4);
+  padding-bottom: var(--s-5);
+}
+
+.about-intro__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-4);
+  font-weight: 900;
+  font-stretch: 70%;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  color: var(--navy);
+  margin: 0 0 var(--s-4);
+}
+
+.about-intro__text p + p {
+  margin-top: var(--s-3);
+}
+
+.about-intro__logo {
+  align-self: start;
+  margin-top: var(--s-4);
+  max-width: 420px;
+}
+
+/* ---------- Framed logo exhibits (intro, elements, versions) ---------- */
+
+/* Image centred in the mat. The width/height attributes still reserve space
+   (lazy images included); object-fit keeps the ratio when max-height clamps. */
+.page-about main .frame__mat img {
+  max-height: 240px;
+  object-fit: contain;
+  margin-inline: auto;
+}
+
+.about-exhibit {
+  margin: 0;
+}
+
+.about-exhibit figcaption {
+  margin-top: var(--s-2);
+}
+
+/* ---------- Identity ---------- */
+
+.about-element {
+  row-gap: var(--s-3);
+  align-items: start;
+}
+
+.about-element + .about-element {
+  margin-top: var(--s-5);
+}
+
+.about-message h4 {
+  margin-top: var(--s-4);
+}
+
+.about-message h4:first-of-type {
+  margin-top: 0;
+}
+
+/* Frames in a row are equal height, so top-aligning the figures puts the frames
+   on one shared centreline even when the labels below wrap differently */
+.about-versions__row {
+  row-gap: var(--s-4);
+  align-items: start;
+}
+
+.about-versions__row + .about-versions__row {
+  margin-top: var(--s-5);
+}
+
+/* ---------- Rationale: art style ---------- */
+
+.about-art {
+  row-gap: var(--s-4);
+}
+
+.about-art__text p + p {
+  margin-top: var(--s-3);
+}
+
+.about-art__demo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  padding: 2px;
+  background: var(--navy);
+  max-width: 360px;
+  align-self: start;
+}
+
+.demo-cell {
+  aspect-ratio: 1;
+  display: grid;
+  background: var(--paper);
+  padding: var(--s-2);
+}
+
+.demo-cell .shape {
+  --shape-size: clamp(56px, 6vw, 96px);
+  position: static;
+}
+
+.demo-cell--1 .shape {
+  align-self: end;
+  justify-self: start;
+}
+
+.demo-cell--2 .shape {
+  align-self: start;
+  justify-self: end;
+}
+
+.demo-cell--3 .shape {
+  --shape-size: clamp(36px, 3.5vw, 56px);
+  align-self: start;
+  justify-self: start;
+}
+
+.demo-cell--4 .shape {
+  align-self: end;
+  justify-self: end;
+}
+
+/* ---------- Rationale: colour palette ---------- */
+
+.about-palette {
+  row-gap: var(--s-4);
+}
+
+.about-palette__title {
+  margin-bottom: 0;
+}
+
+.palette-group + .palette-group {
+  margin-top: var(--s-4);
+}
+
+.palette-group .label {
+  margin: var(--s-3) 0 var(--s-2);
+}
+
+.swatches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: var(--s-3) var(--gutter);
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-body);
+  color: var(--navy);
+}
+
+.swatch__chip {
+  display: block;
+  width: 100%;
+  max-width: 112px;
+  aspect-ratio: 1;
+  margin-bottom: var(--s-1);
+}
+
+.swatch__name {
+  font-weight: 700;
+}
+
+.swatch__hex {
+  font-size: var(--fs-0);
+}
+
+.swatch__chip--navy { background: var(--navy); }
+.swatch__chip--sky { background: var(--sky); }
+.swatch__chip--steel { background: var(--steel); }
+.swatch__chip--sun { background: var(--sun); }
+.swatch__chip--butter { background: var(--butter); outline: 1px solid var(--navy); outline-offset: -1px; }
+.swatch__chip--sand { background: var(--sand); outline: 1px solid var(--navy); outline-offset: -1px; }
+.swatch__chip--paper {
+  background: var(--paper);
+  outline: 1px solid var(--navy);
+  outline-offset: -1px;
+}
+.swatch__chip--ink { background: var(--ink); }
+.swatch__chip--poster-blue { background: var(--poster-blue); }
+
+/* ---------- Rationale: fonts ---------- */
+
+.specimen {
+  padding-block: var(--s-3);
+  border-top: 2px solid var(--navy);
+}
+
+.specimen__sample {
+  margin: 0;
+  color: var(--navy);
+}
+
+.specimen__sample--display {
+  font-family: var(--font-display);
+  font-size: var(--fs-4);
+  font-weight: 900;
+  font-stretch: 70%;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.specimen__sample--body {
+  font-family: "Canva Sans", "Figtree", sans-serif;
+  font-size: var(--fs-3);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.specimen__caption {
+  margin: var(--s-1) 0 0;
+}
+
+.about-fonts__note {
+  margin: var(--s-2) 0 0;
+  padding-top: var(--s-2);
+  border-top: 2px solid var(--navy);
+  font-size: var(--fs-0);
+  color: var(--navy);
+}
+
+/* ---------- Rationale: general design elements ---------- */
+
+.about-shapes__text {
+  margin-bottom: var(--s-4);
+}
+
+.shape-row {
+  list-style: none;
+  margin: 0;
+  padding: var(--s-3) 0 0;
+  border-top: 2px solid var(--navy);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4) var(--gutter);
+}
+
+/* Shapes sit on a shared baseline in a fixed-height box so the captions line up */
+.shape-row__item {
+  display: grid;
+  grid-template-rows: 112px auto;
+  align-items: end;
+  justify-items: start;
+  gap: var(--s-2);
+}
+
+.shape-row .shape {
+  --shape-size: 72px;
+  position: static;
+}
+
+/* ---------- Back link row ---------- */
+
+.about-back {
+  padding-block: var(--s-4) var(--s-6);
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 760px) {
+  .page-about main section {
+    padding-block: var(--s-6) 0;
+  }
+
+  .about-intro {
+    padding-top: var(--s-5);
+  }
+
+  /* Intro: text 1-8, logo 9-12 */
+  .page-about main .about-intro__text { grid-column: 1 / span 8; }
+  .page-about main .about-intro__logo {
+    grid-column: 9 / -1;
+    margin-top: 0;
+  }
+
+  /* Elements of the logo: 4/8 rows; copy sits level with the middle of the frame */
+  .page-about main .about-element__media { grid-column: 1 / span 4; }
+  .page-about main .about-element__text {
+    grid-column: 6 / -1;
+    align-self: center;
+  }
+
+  /* Message: editorial column 2-9 */
+  .page-about main .about-message { grid-column: 2 / span 8; }
+
+  /* Versions: 1-5 and 7-11 */
+  .page-about main .about-version:nth-child(1) { grid-column: 1 / span 5; }
+  .page-about main .about-version:nth-child(2) { grid-column: 7 / span 5; }
+
+  /* Art style: copy 1-7, demo 9-12 */
+  .page-about main .about-art__text { grid-column: 1 / span 7; }
+  .page-about main .about-art__demo {
+    grid-column: 9 / -1;
+    margin-top: var(--s-4);
+  }
+
+  /* Palette: swatch groups 1-7, R3 8-12 */
+  .page-about main .about-palette__groups { grid-column: 1 / span 7; }
+  .page-about main .about-palette__text {
+    grid-column: 8 / -1;
+    align-self: start;
+    padding-top: var(--s-5);
+  }
+
+  /* Fonts: 1-8 */
+  .page-about main .about-fonts { grid-column: 1 / span 8; }
+
+  /* Elements: copy 1-7, shape row full width */
+  .shape-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .shape-row {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .shape-row .shape {
+    --shape-size: 64px;
+  }
+}
+
+/* Sand hexagon is near-invisible on paper: draw it with a 2px navy edge (no shadow) */
+.shape-row .shape--hex {
+  position: relative;
+  background: var(--navy);
+}
+
+.shape-row .shape--hex::after {
+  content: "";
+  position: absolute;
+  inset: 2px 2px;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  background: var(--sand);
+}
+
+/* Under 760px the grid row-gap already separates blocks; avoid a double gap */
+@media (max-width: 759.98px) {
+  .about-elements,
+  .about-message,
+  .about-versions,
+  .about-art,
+  .about-palette,
+  .about-fonts,
+  .about-shapes {
+    margin-top: var(--s-2);
+  }
+}

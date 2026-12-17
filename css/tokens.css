@@ -1,43 +1,87 @@
 /*
- * Design tokens
- * -------------
- * Every value below is a placeholder. Fill them in once the visual design is supplied.
- * `initial` keeps the file valid CSS and means var(--token, fallback) uses its fallback
- * until a real value is set.
+ * Clean Water: design tokens
+ * --------------------------
+ * Source: brand kit + docs/website-spec.md ("Visual system").
+ * Every page links this file before css/style.css. Use these names exactly.
  */
 
+/* Local Gill Sans Ultra Bold Condensed (the brand kit's display face), aliased so the
+ * browser treats it as covering every weight and never fakes a bold on top of it.
+ * Only used when the visitor has it installed; otherwise Archivo takes over. */
+@font-face {
+  font-family: "CW Display";
+  src: local("Gill Sans Ultra Bold Condensed"), local("GillSans-UltraBoldCondensed");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
-  /* Colours */
-  --color-primary: initial; /* TBD */
-  --color-secondary: initial; /* TBD */
-  --color-accent: initial; /* TBD */
-  --color-bg: initial; /* TBD */
-  --color-text: initial; /* TBD */
+  /* ---- Colour ---------------------------------------------------------- */
+  --navy: #282e75;        /* primary text, wordmark, buttons, rules */
+  --sky: #99caea;         /* shapes, secondary fills */
+  --steel: #6499c1;       /* shapes, link hover, secondary text on light */
+  --sun: #f8b52e;         /* accent shapes, focus ring, one highlight per view */
+  --butter: #faefaf;      /* rare accent fill */
+  --sand: #f0ecda;        /* panels behind logo versions only */
+  --paper: #fcfdff;       /* page background */
+  --ink: #000000;         /* picture frames + lightbox */
+  --mat: #ffffff;         /* gallery mat, only ever visible inside a .frame */
+  --poster-blue: #2f6db5; /* text / rules / shapes inside the ink band */
 
-  /* Typography: font families */
-  --font-heading: initial; /* TBD */
-  --font-body: initial; /* TBD */
+  /* ---- Type families ---------------------------------------------------
+   * Local Gill Sans is used when installed; Archivo / Figtree (Google Fonts)
+   * are the free fallbacks. Archivo needs font-stretch 70% (set in style.css). */
+  /* No light condensed Gill Sans here: faux-bolded it looks thin, Archivo 900 is closer. */
+  --font-display: "CW Display", "Archivo", "Arial Narrow", sans-serif;
+  --font-body: "Gill Sans MT", "Gill Sans", "Canva Sans", "Figtree", system-ui,
+    sans-serif;
 
-  /* Typography: font sizes */
-  --fs-sm: initial; /* TBD */
-  --fs-base: initial; /* TBD */
-  --fs-lg: initial; /* TBD */
-  --fs-xl: initial; /* TBD */
-  --fs-2xl: initial; /* TBD */
+  /* ---- Type scale (fluid) ---------------------------------------------- */
+  --fs-0: 0.875rem;
+  --fs-1: 1rem;
+  --fs-2: 1.25rem;
+  --fs-3: clamp(1.5rem, 2.2vw, 2rem);
+  --fs-4: clamp(2rem, 4vw, 3.25rem);
+  --fs-5: clamp(3rem, 8vw, 7rem); /* hero display only */
 
-  /* Spacing scale */
-  --space-1: initial; /* TBD */
-  --space-2: initial; /* TBD */
-  --space-3: initial; /* TBD */
-  --space-4: initial; /* TBD */
-  --space-5: initial; /* TBD */
-  --space-6: initial; /* TBD */
+  --lh-body: 1.55;
+  --lh-display: 0.95;
+  --track-display: -0.02em;
+  --measure: 62ch;
 
-  /* Radius */
-  --radius-sm: initial; /* TBD */
-  --radius-md: initial; /* TBD */
-  --radius-lg: initial; /* TBD */
+  /* ---- Spacing (8px base) ---------------------------------------------- */
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 40px;
+  --s-5: 64px;
+  --s-6: 104px;
 
-  /* Layout */
-  --max-content-width: initial; /* TBD */
+  /* ---- Layout ---------------------------------------------------------- */
+  --gutter: clamp(16px, 2vw, 24px);
+  --wrap-max: 1360px;
+  --wrap-pad: clamp(16px, 4vw, 48px);
+  --bp-collapse: 760px; /* reference only: media queries cannot read vars */
+
+  /* ---- Rules & corners ------------------------------------------------- */
+  --rule-w: 2px;
+  --rule: var(--rule-w) solid var(--navy);
+  --rule-ink: var(--rule-w) solid var(--poster-blue);
+  --radius: 0;
+
+  /* ---- Gallery frames (exhibition wall) -------------------------------- */
+  --frame-w: clamp(5px, 0.55vw, 9px);  /* black frame border */
+  --mat-pad: clamp(12px, 2.4vw, 36px); /* white mat around the work */
+
+  /* ---- Motion (colour / outline only; no bounce) ----------------------- */
+  --dur: 120ms;
+  --dur-fade: 150ms;
+  --ease: ease-out;
+
+  /* ---- Focus ring ------------------------------------------------------ */
+  --focus-ring: 3px solid var(--sun);
+  --focus-offset: 3px;
+
+  /* ---- Shapes (default size; colour defaults live on each modifier) ---- */
+  --shape-size: 96px;
 }

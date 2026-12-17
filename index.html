@@ -3,23 +3,329 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SDG 6: Clean Water and Sanitation</title>
-    <meta name="description" content="TODO: one-sentence description of the site for search engines and link previews." />
+    <title>Clean Water: SDG 6 campaign</title>
+    <meta name="description" content="Clean Water is a nationwide non-government organization in the Philippines that advocates and works for urban poor communities." />
 
+    <link rel="icon" type="image/png" sizes="32x32" href="Assets/logo/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="Assets/logo/favicon-180.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Figtree:wght@400;500;700&display=swap" />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/home.css" />
 
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
 
-    <header></header>
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="Clean Water home">
+        <img src="Assets/logo/logo-mark-color.png" alt="" width="27" height="40" />
+        <span class="brand__name">Clean Water</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#posters">The 10 posters</a>
+        <a href="/about">About Clean Water</a>
+      </nav>
+    </header>
 
     <main id="main">
-      <!-- Content goes here once the design is provided. -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap grid hero__grid">
+          <div class="hero__text">
+            <p class="label hero__label">SDG 6 · Clean Water and Sanitation</p>
+            <h1 class="hero__title" id="hero-title">Clean Water</h1>
+            <p class="hero__sub">Ten posters</p>
+            <p class="hero__lede">Our mandate is to ensure water quality for humans and aquatic animals.</p>
+            <div class="hero__actions">
+              <a class="btn" href="#posters">See the 10 posters</a>
+              <a class="btn btn--ghost" href="/about#identity">Read the logo story</a>
+            </div>
+          </div>
+
+          <figure class="poster poster--large hero__poster" data-index="1">
+            <div class="frame"><div class="frame__mat">
+              <button class="poster__open" type="button"><span class="visually-hidden">Enlarge </span>
+                <img src="Assets/posters/poster-01-800.webp"
+                     srcset="Assets/posters/poster-01-800.webp 800w, Assets/posters/poster-01-1600.webp 1600w"
+                     sizes="(max-width: 760px) 100vw, 40vw" width="800" height="1131"
+                     alt="Clean Water campaign poster 1 of 10, Bauhaus composition in black and blue" loading="eager" fetchpriority="high" />
+              </button>
+            </div></div>
+            <figcaption>
+              <dl class="wall-label">
+                <dt class="wall-label__title">Poster 01</dt>
+                <dd>Clean Water, SDG 6 campaign</dd>
+                <dd>Bauhaus and negative space on a grid</dd>
+                <dd>18 × 24 in</dd>
+              </dl>
+            </figcaption>
+          </figure>
+
+          <div class="hero__install" aria-hidden="true">
+            <span class="shape shape--half hero__half"></span>
+            <span class="shape shape--tri hero__tri"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="who" id="who" aria-labelledby="who-title">
+        <div class="wrap grid who__grid">
+          <div class="who__body">
+            <h2 class="wall-text" id="who-title">Who Clean Water works for</h2>
+            <p class="who__text">Clean Water is a nationwide non-government organization in the Philippines that advocates and works for urban poor communities experiencing a lack of clean water and sanitation for everyday use, such as drinking water and running water for sinks, toilets and showers.</p>
+          </div>
+          <ul class="who__uses">
+            <li>Drinking water</li>
+            <li>Running water for sinks</li>
+            <li>Toilets and showers</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="posters wall" id="posters" aria-labelledby="posters-title">
+        <div class="wrap grid posters__head">
+          <div class="posters__intro">
+            <h2 class="wall-text" id="posters-title">The 10 posters</h2>
+            <p class="posters__text">Ten Bauhaus posters built on a grid, using only black and blue and the negative space between shapes.</p>
+          </div>
+        </div>
+        <div class="wrap grid posters__grid">
+          <figure class="poster poster--large" data-index="1">
+            <div class="frame"><div class="frame__mat">
+              <button class="poster__open" type="button"><span class="visually-hidden">Enlarge </span>
+                <img src="Assets/posters/poster-01-800.webp"
+                     srcset="Assets/posters/poster-01-800.webp 800w, Assets/posters/poster-01-1600.webp 1600w"
+                     sizes="(max-width: 760px) 100vw, 45vw" width="800" height="1131"
+                     alt="Clean Water campaign poster 1 of 10, Bauhaus composition in black and blue" loading="lazy" />
+              </button>
+            </div></div>
+            <figcaption>
+              <dl class="wall-label">
+                <dt class="wall-label__title">Poster 01</dt>
+                <dd>Clean Water, SDG 6 campaign</dd>
+                <dd>Bauhaus and negative space on a grid</dd>
+                <dd>18 × 24 in</dd>
+              </dl>
+            </figcaption>
+          </figure>
+          <figure class="poster poster--small" data-index="2">
+            <div class="frame"><div class="frame__mat">
+              <button class="poster__open" type="button"><span class="visually-hidden">Enlarge </span>
+                <img src="Assets/posters/poster-02-800.webp"
+                     srcset="Assets/posters/poster-02-800.webp 800w, Assets/posters/poster-02-1600.webp 1600w"
+                     sizes="(max-width: 760px) 100vw, 30vw" width="800" height="1131"
+                     alt="Clean Water campaign poster 2 of 10, Bauhaus composition in black and blue" loading="lazy" />
+              </button>
+            </div></div>
+            <figcaption>
+              <dl class="wall-label">
+                <dt class="wall-label__title">Poster 02</dt>
+                <dd>Clean Water, SDG 6 campaign</dd>
+                <dd>Bauhaus and negative space on a grid</dd>
+                <dd>18 × 24 in</dd>
+              </dl>
+            </figcaption>
+          </figure>
+          <figure class="poster poster--small" data-index="3">
+            <div class="frame"><div class="frame__mat">
+              <button class="poster__open" type="button"><span class="visually-hidden">Enlarge </span>
+                <img src="Assets/posters/poster-03-800.webp"
+                     srcset="Assets/posters/poster-03-800.webp 800w, Assets/posters/poster-03-1600.webp 1600w"
+                     sizes="(max-width: 760px) 100vw, 30vw" width="800" height="1131"
+                     alt="Clean Water campaign poster 3 of 10, Bauhaus composition in black and blue" loading="lazy" />
+              </button>
+            </div></div>
+            <figcaption>
+              <dl class="wall-label">
+                <dt class="wall-label__title">Poster 03</dt>
+                <dd>Clean Water, SDG 6 campaign</dd>
+                <dd>Bauhaus and negative space on a grid</dd>
+                <dd>18 × 24 in</dd>
+              </dl>
+            </figcaption>
+          </figure>
+          <figure class="poster poster--large" data-index="4">
+            <div class="frame"><div class="frame__mat">
+              <button class="poster__open" type="button"><span class="visually-hidden">Enlarge </span>
+                <img src="Assets/posters/poster-04-800.webp"
+                     srcset="Assets/posters/poster-04-800.webp 800w, Assets/posters/poster-04-1600.webp 1600w"
+                     sizes="(max-width: 760px) 100vw, 45vw" width="800" height="1131"
+                     alt="Clean Water campaign poster 4 of 10, Bauhaus composition in black and blue" loading="lazy" />
+              </button>
+            </div></div>
+            <figcaption>
+              <dl class="wall-label">
+                <dt class="wall-label__title">Poster 04</dt>
+                <dd>Clean Water, SDG 6 campaign</dd>
+                <dd>Bauhaus and negative space on a grid</dd>
+                <dd>18 × 24 in</dd>
+              </dl>
+            </figcaption>
+          </figure>
+          <figure class="poster poster--large" data-index="5">
+            <div class="frame"><div class="frame__mat">
+              <button class="poster__open" type="button"><span class="visually-hidden">Enlarge </span>
+                <img src="Assets/posters/poster-05-800.webp"
+                     srcset="Assets/posters/poster-05-800.webp 800w, Assets/posters/poster-05-1600.webp 1600w"
+                     sizes="(max-width: 760px) 100vw, 45vw" width="800" height="1131"
+                     alt="Clean Water campaign poster 5 of 10, Bauhaus composition in black and blue" loading="lazy" />
+              </button>
+            </div></div>
+            <figcaption>
+              <dl class="wall-label">
+                <dt class="wall-label__title">Poster 05</dt>
+                <dd>Clean Water, SDG 6 campaign</dd>
+                <dd>Bauhaus and negative space on a grid</dd>
+                <dd>18 × 24 in</dd>
+              </dl>
+            </figcaption>
+          </figure>
+          <figure class="poster poster--small" data-index="6">
+            <div class="frame"><div class="frame__mat">
+              <button class="poster__open" type="button"><span class="visually-hidden">Enlarge </span>
+                <img src="Assets/posters/poster-06-800.webp"
+                     srcset="Assets/posters/poster-06-800.webp 800w, Assets/posters/poster-06-1600.webp 1600w"
+                     sizes="(max-width: 760px) 100vw, 30vw" width="800" height="1131"
+                     alt="Clean Water campaign poster 6 of 10, Bauhaus composition in black and blue" loading="lazy" />
+              </button>
+            </div></div>
+            <figcaption>
+              <dl class="wall-label">
+                <dt class="wall-label__title">Poster 06</dt>
+                <dd>Clean Water, SDG 6 campaign</dd>
+                <dd>Bauhaus and negative space on a grid</dd>
+                <dd>18 × 24 in</dd>
+              </dl>
+            </figcaption>
+          </figure>
+          <figure class="poster poster--small" data-index="7">
+            <div class="frame"><div class="frame__mat">
+              <button class="poster__open" type="button"><span class="visually-hidden">Enlarge </span>
+                <img src="Assets/posters/poster-07-800.webp"
+                     srcset="Assets/posters/poster-07-800.webp 800w, Assets/posters/poster-07-1600.webp 1600w"
+                     sizes="(max-width: 760px) 100vw, 30vw" width="800" height="1131"
+                     alt="Clean Water campaign poster 7 of 10, Bauhaus composition in black and blue" loading="lazy" />
+              </button>
+            </div></div>
+            <figcaption>
+              <dl class="wall-label">
+                <dt class="wall-label__title">Poster 07</dt>
+                <dd>Clean Water, SDG 6 campaign</dd>
+                <dd>Bauhaus and negative space on a grid</dd>
+                <dd>18 × 24 in</dd>
+              </dl>
+            </figcaption>
+          </figure>
+          <figure class="poster poster--large" data-index="8">
+            <div class="frame"><div class="frame__mat">
+              <button class="poster__open" type="button"><span class="visually-hidden">Enlarge </span>
+                <img src="Assets/posters/poster-08-800.webp"
+                     srcset="Assets/posters/poster-08-800.webp 800w, Assets/posters/poster-08-1600.webp 1600w"
+                     sizes="(max-width: 760px) 100vw, 45vw" width="800" height="1131"
+                     alt="Clean Water campaign poster 8 of 10, Bauhaus composition in black and blue" loading="lazy" />
+              </button>
+            </div></div>
+            <figcaption>
+              <dl class="wall-label">
+                <dt class="wall-label__title">Poster 08</dt>
+                <dd>Clean Water, SDG 6 campaign</dd>
+                <dd>Bauhaus and negative space on a grid</dd>
+                <dd>18 × 24 in</dd>
+              </dl>
+            </figcaption>
+          </figure>
+          <figure class="poster poster--large" data-index="9">
+            <div class="frame"><div class="frame__mat">
+              <button class="poster__open" type="button"><span class="visually-hidden">Enlarge </span>
+                <img src="Assets/posters/poster-09-800.webp"
+                     srcset="Assets/posters/poster-09-800.webp 800w, Assets/posters/poster-09-1600.webp 1600w"
+                     sizes="(max-width: 760px) 100vw, 45vw" width="800" height="1131"
+                     alt="Clean Water campaign poster 9 of 10, Bauhaus composition in black and blue" loading="lazy" />
+              </button>
+            </div></div>
+            <figcaption>
+              <dl class="wall-label">
+                <dt class="wall-label__title">Poster 09</dt>
+                <dd>Clean Water, SDG 6 campaign</dd>
+                <dd>Bauhaus and negative space on a grid</dd>
+                <dd>18 × 24 in</dd>
+              </dl>
+            </figcaption>
+          </figure>
+          <figure class="poster poster--small" data-index="10">
+            <div class="frame"><div class="frame__mat">
+              <button class="poster__open" type="button"><span class="visually-hidden">Enlarge </span>
+                <img src="Assets/posters/poster-10-800.webp"
+                     srcset="Assets/posters/poster-10-800.webp 800w, Assets/posters/poster-10-1600.webp 1600w"
+                     sizes="(max-width: 760px) 100vw, 30vw" width="800" height="1131"
+                     alt="Clean Water campaign poster 10 of 10, Bauhaus composition in black and blue" loading="lazy" />
+              </button>
+            </div></div>
+            <figcaption>
+              <dl class="wall-label">
+                <dt class="wall-label__title">Poster 10</dt>
+                <dd>Clean Water, SDG 6 campaign</dd>
+                <dd>Bauhaus and negative space on a grid</dd>
+                <dd>18 × 24 in</dd>
+              </dl>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="wall__floor" aria-hidden="true"></div>
+      </section>
+
+      <section class="mandate" id="mandate" aria-labelledby="mandate-title">
+        <h2 class="visually-hidden" id="mandate-title">Our mandate</h2>
+        <div class="wrap grid mandate__grid">
+          <div class="mandate__people">
+            <h3 class="wall-text mandate__heading">Water for people</h3>
+            <p>Clean water is an integral part of human flourishing and is a fundamental right.</p>
+          </div>
+          <div class="mandate__aquatic">
+            <h3 class="wall-text mandate__heading">Water for aquatic life</h3>
+            <p>Clean Water extends its advocacy to animal welfare, particularly water creatures, seeing them as a beautiful creation and an essential part of keeping Earth's ecosystem and human survival running. Aquatic animals balance the ecosystem while being a food supply for humans.</p>
+          </div>
+          <p class="mandate__statement">Our mandate is to ensure water quality for humans and aquatic animals so that society can better regulate food production, preserve biodiversity, and contribute to the overall welfare and management of their lives.</p>
+        </div>
+      </section>
+
+      <section class="next" id="next" aria-labelledby="next-title">
+        <div class="wrap grid next__grid">
+          <div class="next__body">
+            <h2 class="wall-text" id="next-title">How the logo was built</h2>
+            <p class="next__text">The droplet, the hidden W and the shapes that spell Clean, explained.</p>
+            <div class="next__actions">
+              <a class="btn" href="/about#identity">Read the logo story</a>
+              <a class="next__link" href="/about#rationale">See the colour palette and fonts</a>
+            </div>
+          </div>
+          <div class="next__shapes" aria-hidden="true">
+            <span class="shape shape--rect next__rect"></span>
+            <span class="shape shape--diamond next__diamond"></span>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer></footer>
+    <footer class="site-footer">
+      <div class="wrap grid">
+        <img class="site-footer__logo" src="Assets/logo/logo-bw.png" alt="Clean Water logo, black and white" width="160" height="132" />
+        <p class="site-footer__text">Clean Water is a nationwide non-government organization in the Philippines working on SDG 6: Clean Water and Sanitation.</p>
+        <nav class="site-footer__nav" aria-label="Footer"><a href="/#posters">The 10 posters</a><a href="/about">About Clean Water</a></nav>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" aria-label="Poster viewer">
+      <button class="lightbox__close" type="button">Close</button>
+      <img class="lightbox__img" src="Assets/posters/poster-01-1600.webp" width="1600" height="2262"
+           alt="Clean Water campaign poster 1 of 10, Bauhaus composition in black and blue" loading="lazy" />
+      <p class="lightbox__count" aria-live="polite">Poster 1 of 10</p>
+      <button class="lightbox__prev" type="button">Previous poster</button>
+      <button class="lightbox__next" type="button">Next poster</button>
+    </dialog>
   </body>
 </html>
